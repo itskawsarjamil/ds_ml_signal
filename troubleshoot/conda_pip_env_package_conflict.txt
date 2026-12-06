@@ -1,0 +1,99 @@
+One important distinction:
+- "conda clean --all" removes cached installation files and unused caches.
+- It does not repair broken packages already installed in your environment.
+- "pip cache purge" clears pip's download cache; it doesn't repair installed packages either.
+So, cleaning caches is not the same as repairing an environment.
+
+Step 1: Make a backup before further maintenance
+I'd do this now, while your environment is working.
+
+conda activate ai_research
+
+conda env export > ai_research-backup.yml
+
+python -m pip freeze > ai_research-pip-backup.txt
+
+conda list --explicit > ai_research-conda-explicit.txt
+
+
+These files give you three different records:
+File	Purpose
+ai_research-backup.yml	Environment configuration and package list
+ai_research-pip-backup.txt	Pip-installed package versions
+ai_research-conda-explicit.txt	Exact Conda package builds for your platform
+
+Keep these somewhere outside the environment folder.
+
+Step 2: Run a basic health check
+You can periodically run:
+python -m pip check
+
+
+This identifies dependency conflicts and missing dependencies.
+
+Also:
+conda doctor
+
+
+If your installed Conda version supports this command, it can check for certain package inconsistencies. If it doesn't, don't worry; we can use other diagnostics.
+
+
+How to identify broken installations in the future
+If you suspect a package is damaged, don't immediately uninstall it.
+
+First inspect it:
+python -m pip show package_name
+
+
+Check these fields:
+- Version: should show a real version, not None.
+- Location: should point to your ai_research environment.
+- Required-by: shows which packages depend on it.
+Then test the actual import:
+python -c "import package_name; print(package_name.__file__)"
+
+
+If the metadata says the package is installed but the import fails, investigate before reinstalling.
+
+For a confirmed damaged pip installation, the recovery approach we used was:
+python -m pip install --ignore-installed --no-deps package_name==version
+
+
+Replace the package name and version with the correct values. Don't use this command indiscriminately for every package.
+
+Never manually delete random folders from site-packages. You could accidentally remove files required by other libraries.
+
+
+A few commands worth remembering:
+# Activate
+conda activate ai_research
+
+# Install through Conda
+conda install -c conda-forge package_name
+
+# Install through pip
+python -m pip install package_name
+
+# Check pip dependencies
+python -m pip check
+
+# See installed package information
+conda list
+
+# Export environment
+conda env export > backup.yml
+
+
+Avoid routinely running:
+conda update --all
+
+
+It can change many packages simultaneously and introduce compatibility problems.
+
+
+
+python -c "from importlib.metadata import metadata; packages=['holidays','python-dateutil','ydata-profiling','matplotlib']; [(print('\n---',p,'---'),print('Version:',metadata(p)['Version']),print('Requirements:',metadata(p).get_all('Requires-Dist'))) for p in packages]"
+
+python -c "from importlib.metadata import version; print('SciPy metadata version:', version('scipy'))"
+
+python -c "import numpy, pandas, scipy, matplotlib, sklearn, torch, tensorflow, mne; print('NumPy:', numpy.__version__); print('Pandas:', pandas.__version__); print('SciPy:', scipy.__version__); print('Matplotlib:', matplotlib.__version__); print('Scikit-learn:', sklearn.__version__); print('PyTorch:', torch.__version__); print('TensorFlow:', tensorflow.__version__); print('MNE:', mne.__version__); print('\nALL IMPORTS SUCCESSFUL')"

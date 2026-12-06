@@ -1,0 +1,31 @@
+﻿* What is a bias in a neural network?
+	->a learnable parameter added to the weighted sum of neuron's inputs before activation run. 
+
+
+* Why do we add bias to a perceptron?
+	-> it acts like an intercept in linear equation.shifting a neuron's activation threshold so that when input zero or small it can fire. it helps to fit data better . helps to shift curve in different way like left,right,up,down.
+
+
+* What are weights in a perceptron?
+	learnable numbers that multiply each input feature to control the influence of a feature in final outputt.
+
+
+* How do weights affect the output of a perceptron?
+	-> weights set the slope and orientation of the dividing line separating classes. During training, the perceptron checks its prediction against the true label. When it gets an example wrong, it nudges the weights using the learning rate and error so the decision boundary shifts closer to a correct split
+
+
+* A perceptron has inputs x1=2, x2=3, weights w1=0.5, w2=1, and bias b=1.
+Calculate the weighted sum (before activation).
+	->z=w1*x1+w2*x2+b=0.5*2+1*3+1=5
+
+
+*What is the step function and how does it work? 
+	-> step function is a threshold based function that output true if an inp0ut reaches or exceeds a threshold , and false if it falls below it. acts like a simple on/off switch. Instead of changing value continuously, a step function stays at one constant output value across a specific interval of inputs, then jumps to a new constant value at the boundary.
+Activation Function
+
+* Why do we need an activation function in a perceptron?
+	->it gives non-linearity in network. helps neuron to learn complex relationships. 
+
+
+* Name three common activation functions.	
+	->relu,sigmoid,tanh
